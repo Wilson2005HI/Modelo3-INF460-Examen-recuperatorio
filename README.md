@@ -44,7 +44,3 @@ Modelo3/
     │   └── 1_6.jpg
     └── varios/
         └── puntos.png
-
-
-
-![modelo3](./docs/modelo3.png)
