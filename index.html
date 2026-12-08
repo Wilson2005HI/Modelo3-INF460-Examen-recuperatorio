@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INF460 Wilson Huallpa Ibarra -Productos TyR Ltda. - Vinos, Aperitivos y Licores</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Fuentes Google Fonts para replicar la tipografía elegante y manuscrita -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Kalam:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Iconos Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body id="inicio">
+
+    <!-- Capa de textura de puntos sobre toda la página -->
+    <div class="capa-puntos"></div>
+
+    <!-- Menu lateral desplegable (Versión Movil / Responsive) -->
+    <aside class="menu-lateral" id="menuLateral">
+        <ul>
+            <li><a href="#inicio" class="enlace-movil">Inicio</a></li>
+            <li><a href="#nosotros" class="enlace-movil">Nosotros</a></li>
+            <li><a href="#productos" class="enlace-movil">Productos</a></li>
+            <li><a href="#contacto" class="enlace-movil">Contacto</a></li>
+            <li><a href="#nosotros" class="enlace-movil">Informes</a></li>
+            <li><a href="#ubicacion" class="enlace-movil">Donde estamos</a></li>
+        </ul>
+    </aside>
+
+    <!-- Contenedor general que se desplaza al abrir el menú móvil -->
+    <div class="pagina-wrapper" id="paginaWrapper">
+
+        <!-- ENCABEZADO -->
+        <header class="header">
+            <div class="header-contenedor">
+                <button class="btn-hamburguesa" id="btnMenu" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <a href="#inicio" class="logo">
+                    <img src="images/logo-640-negativo.png" alt="Productos TyR - Vinos, Aperitivos y Licores">
+                </a>
+
+                <nav class="nav-escritorio">
+                    <a href="#inicio">INICIO</a>
+                    <a href="#nosotros">NOSOTROS</a>
+                    <a href="#productos">PRODUCTOS</a>
+                    <a href="#contacto">CONTACTO</a>
+                </nav>
+
+                <button class="btn-busqueda" id="btnBuscar" aria-label="Buscar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Barra de búsqueda desplegable -->
+        <div class="barra-busqueda" id="barraBusqueda">
+            <input type="text" id="inputBusqueda" placeholder="Buscar vinos, aperitivos o licores...">
+        </div>
+
+        <!-- GALERÍA PORTADA (6 PRODUCTOS DESTACADOS) -->
+        <section id="productos" class="galeria-portada">
+            <div class="grid-portada">
+                <div class="item-portada" onclick="abrirModal('images/productos-portada/1_1.jpg', 'Preferencial Vino Espumoso')">
+                    <img src="images/productos-portada/1_1.jpg" alt="Preferencial Vino Espumoso">
+                    <div class="overlay-lupa"><i class="fa-solid fa-magnifying-glass"></i></div>
+                </div>
+                <div class="item-portada destacado" onclick="abrirModal('images/productos-portada/1_2.jpg', 'Viñedo del Rey')">
+                    <img src="images/productos-portada/1_2.jpg" alt="Viñedo del Rey">
+                    <div class="overlay-lupa"><i class="fa-solid fa-magnifying-glass"></i></div>
+                </div>
+                <div class="item-portada" onclick="abrirModal('images/productos-portada/1_3.jpg', 'San Marcos Vino Tinto')">
+                    <img src="images/productos-portada/1_3.jpg" alt="San Marcos Vino Tinto">
+                    <div class="overlay-lupa"><i class="fa-solid fa-magnifying-glass"></i></div>
+                </div>
+                <div class="item-portada" onclick="abrirModal('images/productos-portada/1_4.jpg', 'Santa Edith Stein Aperitivo')">
+                    <img src="images/productos-portada/1_4.jpg" alt="Santa Edith Stein Aperitivo">
+                    <div class="overlay-lupa"><i class="fa-solid fa-magnifying-glass"></i></div>
+                </div>
+                <div class="item-portada" onclick="abrirModal('images/productos-portada/1_5.jpg', 'Saint Simon\'s Licor')">
+                    <img src="images/productos-portada/1_5.jpg" alt="Saint Simon's Licor">
+                    <div class="overlay-lupa"><i class="fa-solid fa-magnifying-glass"></i></div>
+                </div>
+                <div class="item-portada" onclick="abrirModal('images/productos-portada/1_6.jpg', 'Los Compadres')">
+                    <img src="images/productos-portada/1_6.jpg" alt="Los Compadres">
+                    <div class="overlay-lupa"><i class="fa-solid fa-magnifying-glass"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FRANJA ROJA: BOTON VER TODOS LOS PRODUCTOS -->
+        <div class="franja-roja">
+            <button class="btn-todos" id="btnVerTodos">VER TODOS LOS PRODUCTOS</button>
+        </div>
+
+        <!-- CATALOGO COMPLETO (CARPETA images/productos/) -->
+        <section class="catalogo-completo" id="catalogoCompleto">
+            <div class="contenedor-interno">
+                <h2 class="titulo-catalogo">CATÁLOGO COMPLETO DE PRODUCTOS</h2>
+                <div class="grid-catalogo" id="gridCatalogo">
+                    <div class="card-producto" onclick="abrirModal('images/productos/APERITIVO_FINE_DRINK.jpg', 'Aperitivo Fine Drink')">
+                        <img src="images/productos/APERITIVO_FINE_DRINK.jpg" alt="Aperitivo Fine Drink">
+                        <h4>Aperitivo Fine Drink</h4>
+                    </div>
+                    <div class="card-producto" onclick="abrirModal('images/productos/aperitivo-de-ron.jpg', 'Aperitivo de Ron')">
+                        <img src="images/productos/aperitivo-de-ron.jpg" alt="Aperitivo de Ron">
+                        <h4>Aperitivo de Ron</h4>
+                    </div>
+                    <div class="card-producto" onclick="abrirModal('images/productos/BRANDYT_RONSARD.jpg', 'Brandy Ronsard')">
+                        <img src="images/productos/BRANDYT_RONSARD.jpg" alt="Brandy Ronsard">
+                        <h4>Brandy Ronsard</h4>
+                    </div>
+                    <div class="card-producto" onclick="abrirModal('images/productos/IMG-20201003-WA0019.jpg', 'Licor Especial TyR')">
+                        <img src="images/productos/IMG-20201003-WA0019.jpg" alt="Licor Especial TyR">
+                        <h4>Licor Especial TyR</h4>
+                    </div>
+                    <div class="card-producto" onclick="abrirModal('images/productos/licor-ron-santander.jpeg', 'Licor Ron Santander')">
+                        <img src="images/productos/licor-ron-santander.jpeg" alt="Licor Ron Santander">
+                        <h4>Licor Ron Santander</h4>
+                    </div>
+                    <div class="card-producto" onclick="abrirModal('images/productos/LOS_COMPADRES.jpg', 'Los Compadres')">
+                        <img src="images/productos/LOS_COMPADRES.jpg" alt="Los Compadres">
+                        <h4>Los Compadres</h4>
+                    </div>
+                    <div class="card-producto" onclick="abrirModal('images/productos/LOS_COMPADRES_MANZANA.jpg', 'Los Compadres Manzana')">
+                        <img src="images/productos/LOS_COMPADRES_MANZANA.jpg" alt="Los Compadres Manzana">
+                        <h4>Los Compadres Manzana</h4>
+                    </div>
+                    <div class="card-producto" onclick="abrirModal('images/productos/LOS_COMPADRES_VINO.jpg', 'Los Compadres Vino')">
+                        <img src="images/productos/LOS_COMPADRES_VINO.jpg" alt="Los Compadres Vino">
+                        <h4>Los Compadres Vino</h4>
+                    </div>
+                    <div class="card-producto" onclick="abrirModal('images/productos/pia-colada.jpg', 'Piña Colada')">
+                        <img src="images/productos/pia-colada.jpg" alt="Piña Colada">
+                        <h4>Piña Colada</h4>
+                    </div>
+                    <div class="card-producto" onclick="abrirModal('images/productos/PREFERENCIAL_VINO_ESPUMOSO.jpg', 'Preferencial Vino Espumoso')">
+                        <img src="images/productos/PREFERENCIAL_VINO_ESPUMOSO.jpg" alt="Preferencial Vino Espumoso">
+                        <h4>Preferencial Vino Espumoso</h4>
+                    </div>
+                    <div class="card-producto" onclick="abrirModal('images/productos/SAINT_SIMONS_LICOR_SABORIZADO_DE_WHISKY.jpg', 'Saint Simon\'s Licor de Whisky')">
+                        <img src="images/productos/SAINT_SIMONS_LICOR_SABORIZADO_DE_WHISKY.jpg" alt="Saint Simon's Licor de Whisky">
+                        <h4>Saint Simon's Licor de Whisky</h4>
+                    </div>
+                    <div class="card-producto" onclick="abrirModal('images/productos/SAN-MARCOS-2.jpg', 'San Marcos Edición Especial')">
+                        <img src="images/productos/SAN-MARCOS-2.jpg" alt="San Marcos Edición Especial">
+                        <h4>San Marcos Edición Especial</h4>
+                    </div>
+                    <div class="card-producto" onclick="abrirModal('images/productos/SANTA_EDITH_STEIN_APERITIVO.jpg', 'Santa Edith Stein Aperitivo')">
+                        <img src="images/productos/SANTA_EDITH_STEIN_APERITIVO.jpg" alt="Santa Edith Stein Aperitivo">
+                        <h4>Santa Edith Stein Aperitivo</h4>
+                    </div>
+                    <div class="card-producto" onclick="abrirModal('images/productos/via-del-castillo-vino-tinto.jpeg', 'Viña del Castillo Vino Tinto')">
+                        <img src="images/productos/via-del-castillo-vino-tinto.jpeg" alt="Viña del Castillo Vino Tinto">
+                        <h4>Viña del Castillo Vino Tinto</h4>
+                    </div>
+                    <div class="card-producto" onclick="abrirModal('images/productos/VIEDO_DEL_REY_SABOR_A_UVA.jpg', 'Viñedo del Rey Sabor a Uva')">
+                        <img src="images/productos/VIEDO_DEL_REY_SABOR_A_UVA.jpg" alt="Viñedo del Rey Sabor a Uva">
+                        <h4>Viñedo del Rey Sabor a Uva</h4>
+                    </div>
+                    <div class="card-producto" onclick="abrirModal('images/productos/VIEDO_REY.jpg', 'Viñedo del Rey')">
+                        <img src="images/productos/VIEDO_REY.jpg" alt="Viñedo del Rey">
+                        <h4>Viñedo del Rey</h4>
+                    </div>
+                    <div class="card-producto" onclick="abrirModal('images/productos/VIEDO_REY_MANZANA.jpg', 'Viñedo del Rey Manzana')">
+                        <img src="images/productos/VIEDO_REY_MANZANA.jpg" alt="Viñedo del Rey Manzana">
+                        <h4>Viñedo del Rey Manzana</h4>
+                    </div>
+                    <div class="card-producto" onclick="abrirModal('images/productos/VINO_TINTO_SAN_MARCOS.jpg', 'Vino Tinto San Marcos')">
+                        <img src="images/productos/VINO_TINTO_SAN_MARCOS.jpg" alt="Vino Tinto San Marcos">
+                        <h4>Vino Tinto San Marcos</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FRANJA DORADA: LLAMANOS -->
+        <div class="franja-dorada">
+            <p><i class="fa-solid fa-phone"></i> Llámanos: &nbsp; 591 7232 2211</p>
+        </div>
+
+        <!-- SECCION NOSOTROS / EMPRESA -->
+        <section id="nosotros" class="seccion-empresa">
+            <div class="contenedor-interno grid-empresa">
+                <div class="columna-escudo">
+                    <img src="images/escudo.png" alt="Escudo Productos TyR Ltda.">
+                </div>
+
+                <div class="columna-descripcion">
+                    <h1>PRODUCTOS TYR LTDA. - VINOS, APERITIVOS Y LICORES</h1>
+                    <div class="linea-punteada"></div>
+                    <p>
+                        La empresa productos TyR Limitada es una fábrica de licores ubicada en Potosí, Bolivia. 
+                        Nuestro objeto social es la elaboración de licores, vinos y aperitivos, según parámetros y 
+                        disposiciones legales, comercialización, importación, exportación de dichos productos, etc.
+                    </p>
+                    <a href="#contacto" class="enlace-rojo">Continuar leyendo</a>
+                </div>
+
+                <div class="columna-accesos">
+                    <ul class="lista-accesos">
+                        <li><a href="#productos"><i class="fa-solid fa-wine-bottle"></i> Nuestros productos</a></li>
+                        <li><a href="#nosotros"><i class="fa-regular fa-file-lines"></i> Informes</a></li>
+                        <li><a href="#productos" onclick="mostrarCatalogo()"><i class="fa-regular fa-folder-open"></i> Portafolio de productos</a></li>
+                        <li><a href="#ubicacion"><i class="fa-solid fa-location-dot"></i> Donde estamos</a></li>
+                        <li><a href="#contacto"><i class="fa-regular fa-envelope"></i> Contáctenos</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAPA DE UBICACION (POTOSÍ, BOLIVIA) -->
+        <section id="ubicacion" class="seccion-mapa">
+            <iframe 
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-65.7635%2C-19.5855%2C-65.7485%2C-19.5775&amp;layer=mapnik&amp;marker=-19.5815%2C-65.7560" 
+                title="Mapa de ubicación Productos TyR Ltda. en Potosí"
+                loading="lazy">
+            </iframe>
+        </section>
+
+        <!-- SECCION ACERCA DE Y DATOS DE CONTACTO -->
+        <section id="contacto" class="seccion-info-contacto">
+            <div class="contenedor-interno grid-dos-cajas">
+                <div class="caja-blanca">
+                    <h3>ACERCA DE</h3>
+                    <p>
+                        Este sitio es propiedad de <strong>productos TyR Ltda.</strong>, una empresa legalmente constituida 
+                        en Bolivia con NIT 103008552-6. Estamos dedicados a la elaboración de licores, vinos y aperitivos.
+                    </p>
+                    <p class="dominio-texto">www.productostyr.com.co | Versión español</p>
+                </div>
+
+                <div class="caja-blanca">
+                    <h3>DATOS DE CONTACTO</h3>
+                    <ul class="lista-contacto">
+                        <li class="telefono-destacado"><i class="fa-solid fa-phone"></i> 591 7232 2211</li>
+                        <li><i class="fa-solid fa-location-arrow"></i> Carrera 19 N° 5-50, Potosí, Santander (Bolivia)</li>
+                        <li><i class="fa-solid fa-envelope"></i> productostyr@hotmail.com</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PIE DE PAGINA (FOOTER) -->
+        <footer class="footer">
+            <div class="contenedor-interno">
+                <h2 class="titulo-footer">Vinos, Aperitivos y Licores</h2>
+                <p class="subtitulo-footer">-- Desde 1999 --</p>
+
+                <nav class="nav-footer">
+                    <a href="#inicio" class="activo">INICIO</a>
+                    <a href="#ubicacion">DONDE ESTAMOS</a>
+                    <a href="#nosotros">MAPA DEL SITIO</a>
+                    <a href="#contacto">CONTACTO</a>
+                </nav>
+
+                <a href="#inicio" class="subir-arriba" aria-label="Volver arriba">
+                    <i class="fa-solid fa-chevron-up"></i>
+                </a>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Modal para ampliar imagen del producto -->
+    <div class="modal-visor" id="modalVisor" onclick="cerrarModal()">
+        <div class="modal-contenido" onclick="event.stopPropagation()">
+            <span class="cerrar-modal" onclick="cerrarModal()">&times;</span>
+            <img id="imgModal" src="" alt="Vista previa del producto">
+            <p id="tituloModal"></p>
+        </div>
+    </div>
+
+    <script>
+        // Menú lateral móvil (igual a modelo3_menu_reponsive.jpg)
+        const btnMenu = document.getElementById('btnMenu');
+        const menuLateral = document.getElementById('menuLateral');
+        const paginaWrapper = document.getElementById('paginaWrapper');
+
+        btnMenu.addEventListener('click', () => {
+            menuLateral.classList.toggle('abierto');
+            paginaWrapper.classList.toggle('desplazado');
+        });
+
+        document.querySelectorAll('.enlace-movil').forEach(enlace => {
+            enlace.addEventListener('click', () => {
+                menuLateral.classList.remove('abierto');
+                paginaWrapper.classList.remove('desplazado');
+            });
+        });
+
+        // Mostrar / Ocultar todos los productos
+        const btnVerTodos = document.getElementById('btnVerTodos');
+        const catalogoCompleto = document.getElementById('catalogoCompleto');
+
+        function mostrarCatalogo() {
+            catalogoCompleto.classList.add('visible');
+            btnVerTodos.textContent = 'OCULTAR PRODUCTOS';
+        }
+
+        btnVerTodos.addEventListener('click', () => {
+            catalogoCompleto.classList.toggle('visible');
+            btnVerTodos.textContent = catalogoCompleto.classList.contains('visible')
+                ? 'OCULTAR PRODUCTOS'
+                : 'VER TODOS LOS PRODUCTOS';
+        });
+
+        // Buscador rápido
+        const btnBuscar = document.getElementById('btnBuscar');
+        const barraBusqueda = document.getElementById('barraBusqueda');
+        const inputBusqueda = document.getElementById('inputBusqueda');
+
+        btnBuscar.addEventListener('click', () => {
+            barraBusqueda.classList.toggle('activa');
+            if (barraBusqueda.classList.contains('activa')) {
+                inputBusqueda.focus();
+            }
+        });
+
+        inputBusqueda.addEventListener('input', (e) => {
+            const texto = e.target.value.toLowerCase();
+            mostrarCatalogo();
+            document.querySelectorAll('.card-producto').forEach(card => {
+                const nombre = card.querySelector('h4').textContent.toLowerCase();
+                card.style.display = nombre.includes(texto) ? 'block' : 'none';
+            });
+        });
+
+        // Modal visor de imagen
+        function abrirModal(ruta, titulo) {
+            document.getElementById('imgModal').src = ruta;
+            document.getElementById('tituloModal').textContent = titulo;
+            document.getElementById('modalVisor').classList.add('activo');
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalVisor').classList.remove('activo');
+        }
+    </script>
+</body>
+</html>
